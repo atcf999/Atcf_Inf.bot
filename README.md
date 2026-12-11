@@ -29,7 +29,18 @@ Telegram business bot — user documents pathay, channel e jay, admin Accept/Rej
 ### 1. Bot banan (BotFather)
 
 - Telegram e **@BotFather** → `/newbot` → name + username din
-- Token ta paben — **token kokhono chat e diben na**, Vercel env e bosate hobe
+- Token ta paben — **token kokhono chat e diben na**
+
+### 1b. Token koi bosaben (token system)
+
+Token code ei thakbe — `lib/bot.js` er upore `BOT_TOKEN = ''` er vitore paste korun:
+
+- GitHub repo → `lib/bot.js` khulun → ✏️ Edit (pencil icon)
+- `const BOT_TOKEN = '';` — `''` er vitore token paste korun, e.g. `const BOT_TOKEN = '123456:ABC...';`
+- Commit korun — Vercel (import kora thakle) auto redeploy hobe
+- ⚠️ Repo **PRIVATE** rakhben — token wala code public repo te gele token churi hobe
+
+Vercel env `TELEGRAM_BOT_TOKEN` optional — bot.js e token bosale env lagbe na; bot.js khali thakle env er token use hoy.
 
 ### 2. GitHub repo + push
 
@@ -43,7 +54,7 @@ Telegram business bot — user documents pathay, channel e jay, admin Accept/Rej
 
 | Name | Value | Note |
 |---|---|---|
-| `TELEGRAM_BOT_TOKEN` | BotFather token | **required** — takeover e nije paste korben |
+| `TELEGRAM_BOT_TOKEN` | BotFather token | optional — bot.js e token bosale eta lagbe na; bot.js khali thakle eta use hoy |
 | `CHANNEL_ID` | `-1003892550960` | channel UID |
 | `ADMIN_ID` | `6605056486` | je Accept/Reject korbe |
 | `DB_API_URL` | `https://joy-database-api.vercel.app` | default etai |
