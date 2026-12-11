@@ -1,0 +1,12 @@
+{
+  "name": "joy-business-bot",
+  "version": "1.0.0",
+  "description": "JOY Business Bot — users submit documents (photo/video/text) to a Telegram channel, admin Accepts/Rejects, user gets notified. Vercel webhook, GitHub-backed DB (JOY Database API).",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --check api/webhook.js && node --check lib/bot.js && node --check lib/tg.js && node --check lib/db.js && echo OK"
+  }
+}
