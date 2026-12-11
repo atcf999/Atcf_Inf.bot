@@ -31,16 +31,16 @@ Telegram business bot — user documents pathay, channel e jay, admin Accept/Rej
 - Telegram e **@BotFather** → `/newbot` → name + username din
 - Token ta paben — **token kokhono chat e diben na**
 
-### 1b. Token koi bosaben (token system)
+### 1b. Token koi bosaben (token.json)
 
-Token code ei thakbe — `lib/bot.js` er upore `BOT_TOKEN = ''` er vitore paste korun:
+Token alada file e thake — `token.json` (repo root):
 
-- GitHub repo → `lib/bot.js` khulun → ✏️ Edit (pencil icon)
-- `const BOT_TOKEN = '';` — `''` er vitore token paste korun, e.g. `const BOT_TOKEN = '123456:ABC...';`
+- GitHub repo → `token.json` khulun → ✏️ Edit (pencil icon)
+- `"BOT_TOKEN": ""` — `""` er vitore token paste korun, e.g. `"BOT_TOKEN": "123456:ABC..."`
 - Commit korun — Vercel (import kora thakle) auto redeploy hobe
-- ⚠️ Repo **PRIVATE** rakhben — token wala code public repo te gele token churi hobe
+- ⚠️ Repo **PRIVATE** rakhben — token wala file public repo te gele token churi hobe
 
-Vercel env `TELEGRAM_BOT_TOKEN` optional — bot.js e token bosale env lagbe na; bot.js khali thakle env er token use hoy.
+Vercel env `TELEGRAM_BOT_TOKEN` optional — token.json khali thakle env er token use hoy.
 
 ### 2. GitHub repo + push
 
@@ -54,7 +54,7 @@ Vercel env `TELEGRAM_BOT_TOKEN` optional — bot.js e token bosale env lagbe na;
 
 | Name | Value | Note |
 |---|---|---|
-| `TELEGRAM_BOT_TOKEN` | BotFather token | optional — bot.js e token bosale eta lagbe na; bot.js khali thakle eta use hoy |
+| `TELEGRAM_BOT_TOKEN` | BotFather token | optional — token.json e token bosale eta lagbe na; token.json khali thakle eta use hoy |
 | `CHANNEL_ID` | `-1003892550960` | channel UID |
 | `ADMIN_ID` | `6605056486` | je Accept/Reject korbe |
 | `DB_API_URL` | `https://joy-database-api.vercel.app` | default etai |
@@ -89,6 +89,7 @@ Local test e 15/15 pass (2026-12-11): /start, submit button, photo forward + cap
 
 ## Files
 
+- `token.json` — BotFather token (khali template; token paste korun, repo PRIVATE rakhben)
 - `api/webhook.js` — Vercel entry, secret check, update handler
 - `lib/bot.js` — sob logic: start, submit, forward, accept/reject, /pending
 - `lib/tg.js` — Telegram Bot API wrapper (fetch)
