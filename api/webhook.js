@@ -1,5 +1,9 @@
 // ============ JOY Business Bot — Vercel webhook entry ============
-const { handleUpdate } = require('../lib/bot');
+const { handleUpdate, BOT_TOKEN } = require('../lib/bot');
+const tg = require('../lib/tg');
+
+// Token system: bot.js er BOT_TOKEN (config) use hobe; khali thakle env TELEGRAM_BOT_TOKEN
+tg.init(BOT_TOKEN);
 
 module.exports = async (req, res) => {
     if (req.method === 'GET') {
